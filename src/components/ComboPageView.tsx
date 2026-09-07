@@ -23,9 +23,13 @@ export function ComboPageView({ c }: { c: ComboPage }) {
   // Other services we cover in this same town — the tier's internal links.
   const siblings = combosForLocation(c.locationSlug).filter((o) => o.slug !== c.slug);
   // The same service in other towns, so no page in the grid is a dead end.
+  // Not sliced: `.slice(0, 8)` took the first eight in array order, so towns
+  // in the last tier — Cherry Hill, Atlantic City, Jersey Shore — sat past the
+  // cut and were linked by nothing except their own location page. One inbound
+  // link is not enough for Google to bother crawling a page.
   const elsewhere = COMBOS.filter(
     (o) => o.service === c.service && o.slug !== c.slug,
-  ).slice(0, 8);
+  );
 
   return (
     <>

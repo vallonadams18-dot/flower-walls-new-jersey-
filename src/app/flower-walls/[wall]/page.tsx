@@ -52,9 +52,19 @@ export default async function WallDetail({ params }: Props) {
   const score = (o: Wall) =>
     (o.palette ?? []).filter((c) => (w.palette ?? []).includes(c)).length * 2 +
     (o.eventUses ?? []).filter((e) => (w.eventUses ?? []).includes(e)).length;
-  const others = [...rest]
+  // Four by similarity, then four more by rotating through the full list. The
+  // similarity sort alone is still a fixed ranking, so a wall that resembles
+  // nothing in particular could be excluded from every other wall's links and
+  // end up with one inbound link. The rotation guarantees even coverage: each
+  // wall starts its filler at a different offset, so all 29 get picked up.
+  const similar = [...rest]
     .sort((a, b) => score(b) - score(a) || a.slug.localeCompare(b.slug))
     .slice(0, 4);
+  const at = Math.max(0, detailed.findIndex((o) => o.slug === w.slug)) % rest.length;
+  const filler = [...rest.slice(at), ...rest.slice(0, at)]
+    .filter((o) => !similar.some((s) => s.slug === o.slug))
+    .slice(0, 4);
+  const others = [...similar, ...filler];
   const faqs = wallFaqs(w);
 
   return (

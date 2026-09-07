@@ -24,7 +24,11 @@ export default async function BoothPage({ params }: Props) {
   const { booth } = await params;
   const b = getBooth(booth);
   if (!b) notFound();
-  const others = BOOTHS.filter((o) => o.slug !== b.slug).slice(0, 3);
+  // Every other booth, not a slice. `.slice(0, 3)` on a fixed-order array meant
+  // only the first three booths were ever linked from anywhere, so the other
+  // thirteen had exactly one inbound internal link — the hub — and Google left
+  // them uncrawled. Sixteen names in a text list is cheap; being unindexed is not.
+  const others = BOOTHS.filter((o) => o.slug !== b.slug);
   const faqs = BOOTH_FAQS[b.slug] ?? [];
   return (
     <>
