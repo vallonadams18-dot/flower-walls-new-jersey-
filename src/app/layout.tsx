@@ -6,6 +6,7 @@ import { SITE, NAV, FOOTER_NAV } from "@/lib/site";
 import { asset } from "@/lib/asset";
 import { cormorant, inter } from "@/lib/fonts";
 import { JsonLd, businessJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { LEAD_TRACKING_SCRIPT } from "@/lib/leadTracking";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -53,6 +54,13 @@ gtag('config', '${SITE.ga4}');`}
             </Script>
           </>
         ) : null}
+
+        {/* Tags every Check Cherry link with the lead's source at click
+            time, so Check Cherry records where each lead came from. See
+            src/lib/leadTracking.ts. Independent of GA4. */}
+        <Script id="lead-tracking" strategy="afterInteractive">
+          {LEAD_TRACKING_SCRIPT}
+        </Script>
 
         <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
           <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-5">
