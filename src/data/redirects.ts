@@ -149,6 +149,86 @@ export const REDIRECTS: Redirect[] = [
     to: "/photo-booths/360-photo-booth/",
     why: "Old 360 booth page. Exact product equivalent exists.",
   },
+
+  // --- 2026-11-26: old WordPress pages found in the Wayback Machine index
+  // that were still returning 404 after the rebuild. These are the URLs
+  // Google had indexed before the old site was hacked (casino spam, spring
+  // 2026); leaving them as 404s throws away whatever ranking they carried.
+  {
+    from: "/flower-walls-4/",
+    to: "/flower-walls/",
+    why: "The old site's main flower wall catalogue (linked from its homepage).",
+  },
+  {
+    from: "/photo-booths-rentals/",
+    to: "/photo-booths/",
+    why: "Old photo booth page, linked from the old homepage nav.",
+  },
+  {
+    from: "/customsigns/",
+    to: "/custom-signs/",
+    why: "Old custom signs page; same service.",
+  },
+  {
+    from: "/add-ons/",
+    to: "/event-rentals/",
+    why: "Old add-ons page; event rentals is where add-on items now live.",
+  },
+  {
+    from: "/corporate-events-3/",
+    to: "/events/corporate/",
+    why: "Old corporate events page, same target as /corporate-events/.",
+  },
+  {
+    from: "/event-rental-new-jersey/",
+    to: "/event-rentals/",
+    why: "Old event rentals landing page.",
+  },
+  {
+    from: "/home-2/",
+    to: "/",
+    why: "WordPress duplicate of the homepage.",
+  },
+  {
+    from: "/contact-us/",
+    to: "/contact/",
+    why: "Common old contact slug.",
+  },
+  {
+    from: "/about-us/",
+    to: "/about/",
+    why: "Common old about slug.",
+  },
+  {
+    from: "/flower-wall-rental-philadelphia/",
+    to: "/locations/cherry-hill/",
+    why: "Philly-area page; Cherry Hill is the closest NJ service area page.",
+  },
+  {
+    from: "/flower-wall-rental-philly/",
+    to: "/locations/cherry-hill/",
+    why: "Same as the Philadelphia page.",
+  },
+  {
+    from: "/flower-wall-rentals-new-york-4/",
+    to: "/flower-walls/",
+    why: "Old NYC catalogue page carried over from the shared WordPress install.",
+  },
+  {
+    from: "/nyc-flower-wall-rentals-2/",
+    to: "/flower-walls/",
+    why: "Old NYC page; closest equivalent here is the catalogue.",
+  },
+  {
+    from: "/flower-walls-bronx/",
+    to: "/flower-walls/",
+    why: "Old NYC borough page; closest equivalent here is the catalogue.",
+  },
+  {
+    from: "/flower-arch-new-york/",
+    to: "/event-rentals/",
+    why: "Old flower arch page; arches are listed with event rentals.",
+  },
 ];
 
 /**
