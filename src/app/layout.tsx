@@ -50,7 +50,7 @@ export default function RootLayout({
               {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${SITE.ga4}');`}
+gtag('config', '${SITE.ga4}');${SITE.ads.id ? `\ngtag('config', '${SITE.ads.id}');` : ""}`}
             </Script>
           </>
         ) : null}

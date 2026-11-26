@@ -19,9 +19,18 @@ export const SITE = {
     // The whole flower wall catalog, for a generic "book now".
     collection:
       "https://new-jersey-flower-wall-photo-booth-rentals.checkcherry.com/reservation/set_event?package_group_id=20105",
-    // General enquiry form.
-    contact:
+    // General enquiry form. Since 2026-11-26 every "request a quote" button
+    // goes to our own /contact/ page, where Check Cherry form 8683 is embedded
+    // so a submitted lead can be counted as a Google Ads conversion (a visitor
+    // who leaves for checkcherry.com cannot be). The hosted form stays as a
+    // fallback link on that page.
+    contact: `${process.env.BASE_PATH || ""}/contact/#quote`,
+    contactHosted:
       "https://new-jersey-flower-wall-photo-booth-rentals.checkcherry.com/contact/8683",
+    contactFormId: 8683,
+    // Public widget key from Check Cherry's own embed code (account-wide, also
+    // printed on the brand's hosted contact page). Not a secret.
+    widgetApiKey: "WNW-MYQC-2CM",
     // Flower-wall-specific enquiry form.
     wallEnquiry:
       "https://new-jersey-flower-wall-photo-booth-rentals.checkcherry.com/contact/9552",
@@ -35,6 +44,13 @@ export const SITE = {
    * the layout skips the tags rather than emitting a broken one.
    */
   ga4: "G-4R7G74E855",
+
+  /**
+   * Google Ads conversion tracking (account 4565660098, shared Google tag).
+   * "NJ Flower Walls Website Lead" (conversion action 7919167632) fires only
+   * when the embedded Check Cherry form saves a lead. Empty id = off.
+   */
+  ads: { id: "AW-779741160", leadLabel: "bVykCJDRk8AdEOjP5_MC" },
 } as const;
 
 /**
